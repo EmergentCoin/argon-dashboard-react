@@ -25,12 +25,14 @@ import "assets/scss/argon-dashboard-react.scss";
 
 import AdminLayout from "layouts/Admin.js";
 import AuthLayout from "layouts/Auth.js";
+import AIWorkstation from "views/AIWorkstation.js";
 
 ReactDOM.render(
   <BrowserRouter>
     <Switch>
       <Route path="/admin" render={(props) => <AdminLayout {...props} />} />
       <Route path="/auth" render={(props) => <AuthLayout {...props} />} />
+      <Route path="/ai-workstation" component={AIWorkstation} />
       <Redirect from="/" to="/admin/index" />
     </Switch>
   </BrowserRouter>,
