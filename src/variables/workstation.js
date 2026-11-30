@@ -10,7 +10,9 @@ export const PRODUCT_NAME = "Fourward AI Tower";
 // ---- Pricing (USD, before tax and shipping) --------------------------------
 export const PRICING = {
   barebone: 20000, // chassis, motherboard, liquid cooling, power supplies
-  gpu: 18000, // per installed RTX PRO 6000 96GB
+  // Per installed RTX PRO 6000 96GB. Passed through at our cost with no markup;
+  // this is the indicative market price and should track what we pay.
+  gpu: 15000,
   cpuPair: 6600, // two Xeon processors
   ramPerGb: 37.5, // DDR5 ECC
 };

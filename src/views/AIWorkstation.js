@@ -328,7 +328,7 @@ const AIWorkstation = () => {
                   <li>2, 4, 6 or 8 graphics cards fitted</li>
                   <li>Processors, memory and storage included</li>
                   <li>Assembled and tested under load</li>
-                  <li>Contact us for a quote on your build</li>
+                  <li>Graphics cards passed through at cost, no markup</li>
                 </ul>
               </div>
             </Col>
@@ -444,6 +444,13 @@ const AIWorkstation = () => {
                 <Button color="success" block className="mt-4" href="#quote">
                   Request a quote for this build
                 </Button>
+                {isBuilt && (
+                  <p className="aiw-muted mt-3 mb-0">
+                    Graphics cards are passed through at our cost with no
+                    markup. This estimate uses about {usd(PRICING.gpu)} per
+                    card and moves with the market.
+                  </p>
+                )}
                 {!isBuilt && (
                   <p className="aiw-muted mt-3 mb-0">
                     Power and model figures assume you fit {gpus} RTX PRO 6000
@@ -881,10 +888,11 @@ const AIWorkstation = () => {
               </p>
             </div>
             <div>
-              <h3>Why is the built price an estimate?</h3>
+              <h3>Why is the complete-unit price an estimate?</h3>
               <p className="mb-0">
-                Graphics card and memory prices change month to month. Your
-                quote fixes the price for your exact build.
+                Graphics cards are passed through at our cost with no markup,
+                and card and memory prices change month to month. Your quote
+                fixes the price for your exact build.
               </p>
             </div>
           </div>
