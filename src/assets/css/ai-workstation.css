@@ -115,6 +115,14 @@
   color: var(--aiw-ink);
   font-weight: 600;
 }
+.aiw table.aiw-rivals {
+  min-width: 820px;
+}
+.aiw table.aiw-rivals .aiw-us {
+  background: #e6f7ef;
+  color: var(--aiw-ink);
+  font-weight: 600;
+}
 .aiw table.aiw-compare td,
 .aiw table.aiw-compare th {
   white-space: normal;

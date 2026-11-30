@@ -62,6 +62,26 @@ const COMPARE = [
 const ENTRY_BUILD = { gpus: 2, ramGb: 256, storageId: "2x4" };
 const TOP_BUILD = { gpus: 8, ramGb: 1024, storageId: "2x4" };
 
+// Competitor comparison: [label, ours, Comino Grando, tinybox pro v2, MSI WS300]
+const RIVALS = [
+  [`Format`, `Tower on casters, sits in the office`, `4U chassis for a rack or table`, `5U rack unit, 31 inches deep`, `Desk-side tower`],
+  [`Graphics cards`, `2 to 8 RTX PRO 6000, or RTX 5090 in the barebone`, `8 RTX PRO 6000`, `8 RTX 5090 or RTX PRO 6000`, `1 Blackwell Ultra chip`],
+  [`GPU memory`, `192GB to 768GB`, `768GB`, `Up to 768GB`, `252GB`],
+  [`Cooling`, `Sealed liquid cooling`, `Liquid cooling`, `Not published`, `Liquid cooling`],
+  [`Noise at full load`, `65 dB rated`, `39 to 70 dB on the datasheet`, `Not published`, `Not published`],
+  [`Power`, `6,000W rated, 208 to 240V`, `8,000W of power supplies`, `8,000W of power supplies, 208 to 240V`, `1,600W, 20A outlet`],
+  [`Start with fewer cards`, `Yes, from 2 and add later`, `Built to order`, `Sold with 8`, `Fixed`],
+  [`Buy as a barebone`, `Yes, ${usd(PRICING.barebone)}`, `Not listed`, `No`, `No`],
+  [`Price`, `${usd(builtPrice(ENTRY_BUILD))} to ${usd(builtPrice(TOP_BUILD))}, published`, `Quote only`, `About $100,000 and up`, `About $85,000 to $130,000`],
+];
+
+const HIGHLIGHTS = [
+  [`Also sold as a barebone`, `Buy the liquid-cooled tower for ${usd(PRICING.barebone)} and fit your own cards, processors and memory.`],
+  [`Start with two cards`, `Begin at ${usd(builtPrice(ENTRY_BUILD))} and grow to eight. The others are sold fully loaded or fixed.`],
+  [`Made for an office floor`, `A tower on casters with sealed liquid cooling. No rack, rails or server room.`],
+  [`Prices you can see`, `Every build is priced on this page. Most competitors ask you to request a quote.`],
+];
+
 const Options = ({ label, items, value, onPick }) => (
   <>
     <div className="aiw-option-label">{label}</div>
@@ -518,11 +538,55 @@ const AIWorkstation = () => {
       <section className="aiw-band" id="compare">
         <Container>
           <div className="aiw-eyebrow mb-2">How it compares</div>
-          <h2>Eight cards, or one very large chip?</h2>
+          <h2>The tower against the alternatives</h2>
+          <p className="aiw-lead">
+            Four ways to put serious AI hardware in an office. Here is where
+            ours is different.
+          </p>
+          <Row className="mt-4">
+            {HIGHLIGHTS.map(([title, text]) => (
+              <Col md="6" className="mb-4" key={title}>
+                <div className="aiw-card">
+                  <h3>{title}</h3>
+                  <p className="mb-0">{text}</p>
+                </div>
+              </Col>
+            ))}
+          </Row>
+          <div className="aiw-table-wrap bg-white">
+            <table className="aiw-table aiw-compare aiw-rivals">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th className="aiw-us">{PRODUCT_NAME}</th>
+                  <th>Comino Grando</th>
+                  <th>tinybox pro v2</th>
+                  <th>MSI XpertStation WS300</th>
+                </tr>
+              </thead>
+              <tbody>
+                {RIVALS.map(([label, ours, ...others]) => (
+                  <tr key={label}>
+                    <td>
+                      <strong>{label}</strong>
+                    </td>
+                    <td className="aiw-us">{ours}</td>
+                    {others.map((cell, i) => (
+                      <td key={i}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="aiw-muted mt-3">
+            Competitor details are from their published specifications, store listings and independent reviews in November 2026, and may have changed. Fourward noise and power figures are supplier ratings.
+          </p>
+          <h3 className="mt-5">Eight cards, or one very large chip?</h3>
           <p className="aiw-lead">
             Single-chip AI stations built on NVIDIA's DGX Station design, such
-            as the MSI XpertStation WS300, are the other way to put serious AI
-            in an office. They are good machines built for a different job.
+            as the MSI XpertStation WS300, are good machines built for a
+            different job.
           </p>
           <div className="aiw-table-wrap mt-4 bg-white">
             <table className="aiw-table aiw-compare">
