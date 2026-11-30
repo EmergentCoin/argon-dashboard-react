@@ -69,7 +69,7 @@ const RIVALS = [
   [`GPU memory`, `192GB to 768GB`, `768GB`, `Up to 768GB`, `252GB`],
   [`Cooling`, `Sealed liquid cooling`, `Liquid cooling`, `Not published`, `Liquid cooling`],
   [`Noise at full load`, `65 dB rated`, `39 to 70 dB on the datasheet`, `Not published`, `Not published`],
-  [`Power`, `6,000W rated, 208 to 240V`, `8,000W of power supplies`, `8,000W of power supplies, 208 to 240V`, `1,600W, 20A outlet`],
+  [`Power`, `About 6,000W peak draw, 208 to 240V`, `8,000W supply capacity`, `8,000W supply capacity, 208 to 240V`, `1,600W supply, 20A outlet`],
   [`Start with fewer cards`, `Yes, from 2 and add later`, `Built to order`, `Sold with 8`, `Fixed`],
   [`Buy as a barebone`, `Yes, ${usd(PRICING.barebone)}`, `Not listed`, `No`, `No`],
   [`Price`, `${usd(builtPrice(ENTRY_BUILD))} to ${usd(builtPrice(TOP_BUILD))}, published`, `Quote only`, `About $100,000 and up`, `About $85,000 to $130,000`],
@@ -201,7 +201,7 @@ const AIWorkstation = () => {
           <Row className="aiw-stats">
             {[
               ["768GB", "GPU memory with eight cards"],
-              ["2 to 8", "RTX PRO 6000 96GB cards"],
+              ["2 to 8", "graphics cards: RTX PRO 6000, RTX 5090 and more"],
               ["65°C", "under full load, liquid cooled"],
               [usd(PRICING.barebone), "barebone, before tax and shipping"],
             ].map(([value, label]) => (
@@ -792,8 +792,7 @@ const AIWorkstation = () => {
             <Col md="4" className="mb-3">
               <h3 style={{ fontSize: "1.05rem" }}>Noise</h3>
               <p className="mb-0">
-                Rated 65 dB at full load, about the level of a conversation.
-                A few steps from desks it blends into normal office sound.
+                Rated 65 dB at full load, about the level of a conversation. Sound drops with distance: about 59 dB two metres away and 53 dB at four metres, which is normal open-office background.
               </p>
             </Col>
             <Col md="4" className="mb-3">
@@ -836,6 +835,17 @@ const AIWorkstation = () => {
                 It is built for running models and fine-tuning them on your own
                 documents. The cards are not linked with NVLink, so it is not
                 the right machine for training large models from scratch.
+              </p>
+            </div>
+            <div>
+              <h3>How do multi-agent workflows run on it?</h3>
+              <p className="mb-0">
+                Each agent is one more request to the same model server, which
+                answers many at once. Comparable four-card systems have been
+                measured serving 32 requests together at about 20 to 30 tokens
+                per second each. With eight cards you can also keep a large
+                planning model on some cards and fast worker models on the
+                rest.
               </p>
             </div>
             <div>
