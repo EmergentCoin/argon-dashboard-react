@@ -94,11 +94,30 @@
   color: #9fb0c9;
   font-size: 0.85rem;
 }
-.aiw-tower {
+.aiw-photo {
+  margin: 0;
+}
+.aiw-photo img {
+  border-radius: 0.75rem;
   display: block;
-  margin: 0 auto;
-  max-width: 300px;
+  height: auto;
   width: 100%;
+}
+.aiw-photo figcaption {
+  color: #6b7a93;
+  font-size: 0.82rem;
+  margin-top: 0.5rem;
+}
+.aiw-hero .aiw-photo figcaption {
+  color: #9fb0c9;
+}
+.aiw table.aiw-table td.aiw-win {
+  color: var(--aiw-ink);
+  font-weight: 600;
+}
+.aiw table.aiw-compare td,
+.aiw table.aiw-compare th {
+  white-space: normal;
 }
 
 /* Cards */

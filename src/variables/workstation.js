@@ -124,9 +124,10 @@ export const MODELS = [
 // ESTIMATES, NOT BENCHMARKS. Replace with measured numbers from a built unit.
 // Assumes many requests served at once (batched). One GPU is taken to produce
 // about 8,000 / activeB tokens per second; a model split across several cards
-// keeps 35% of that, because the cards talk over PCIe rather than NVLink.
+// keeps 25% of that, because the cards talk over PCIe rather than NVLink. The
+// 25% is set so large models land near published results for similar systems.
 const TOKENS_PER_SEC_FACTOR = 8000;
-const SPLIT_EFFICIENCY = 0.35;
+const SPLIT_EFFICIENCY = 0.25;
 export const WORKDAY_HOURS = 8;
 export const HEAVY_USER_TOKENS_PER_DAY = 250000;
 

@@ -2,6 +2,10 @@ import React, { useState } from "react";
 import { Container, Row, Col, Button, Input, FormGroup, Label } from "reactstrap";
 
 import "assets/css/ai-workstation.css";
+import heroPhoto from "assets/img/workstation/eight-card-liquid-cooling.jpg";
+import platesPhoto from "assets/img/workstation/cold-plate-range.jpg";
+import h200Photo from "assets/img/workstation/h200-cold-plate.jpg";
+import fittingsPhoto from "assets/img/workstation/quick-disconnect-fittings.jpg";
 import {
   CONTACT_EMAIL,
   PRODUCT_NAME,
@@ -25,33 +29,38 @@ import {
   compact,
 } from "variables/workstation.js";
 
+const USES = [
+  ["An assistant for every employee", "Serve one large model to the whole company, with staff using it at the same time from their own computers."],
+  ["Several models side by side", "Run a chat model, a coding model, document search and speech at once, each on its own cards, with none slowing the others."],
+  ["A private slice per team", "Give finance, legal and engineering their own cards. Each card can also be split into four isolated slices, up to 32 in an eight-card tower."],
+  ["AI and graphics together", "RTX cards also render, simulate and host virtual workstations. Designers and engineers can share the same tower that runs your AI."],
+  ["Train on your own documents", "Fine-tune models on company files overnight, then serve them during the day. Nothing leaves the building at any step."],
+  ["Keeps working if a card fails", "One faulty card takes one-eighth of the capacity offline, not the whole system. Cards can be replaced or upgraded one at a time."],
+];
+
+// Published third-party results on machines using the same cards.
+const MEASURED = [
+  ["Qwen3.5 397B", "4-bit", "4", "32", "606 to 923", "~17M to 27M"],
+  ["Kimi K2.5", "4-bit, about 1 trillion parameters", "8", "100, with long documents", "900", "~26M"],
+  ["MiniMax M2.5", "230B, 4-bit", "2", "64", "930", "~27M"],
+];
+
+// [label, tower, single-chip station, which side it favours]
+const COMPARE = [
+  ["Design", "8 separate RTX PRO 6000 cards", "1 Blackwell Ultra chip", ""],
+  ["GPU memory", "768GB", "252GB, plus 496GB of slower shared memory", "ours"],
+  ["Separate jobs at once", "8 cards, or up to 32 isolated slices", "1 chip, shared", "ours"],
+  ["Graphics and rendering", "Yes, on every card", "AI only without an add-in card", "ours"],
+  ["Software", "Standard PC (x86), Windows or Linux", "Arm, NVIDIA's own system", "ours"],
+  ["If a card fails", "The other seven keep working", "The system is down", "ours"],
+  ["Start small", "From 2 cards, add more later", "Fixed", "ours"],
+  ["Speed for one person, large model", "about 65 to 150 tokens/sec", "about 260 to 380 tokens/sec", "theirs"],
+  ["Many people, large model", "about 900 tokens/sec", "about 820 tokens/sec", ""],
+  ["Power", "6,000W, 240V circuit", "1,600W, 20A outlet", "theirs"],
+];
+
 const ENTRY_BUILD = { gpus: 2, ramGb: 256, storageId: "2x4" };
 const TOP_BUILD = { gpus: 8, ramGb: 1024, storageId: "2x4" };
-
-const Tower = () => (
-  <svg
-    className="aiw-tower"
-    viewBox="0 0 300 400"
-    role="img"
-    aria-label="Illustration of the tower workstation on casters"
-  >
-    <rect x="40" y="20" width="220" height="340" rx="10" fill="#1b2d4a" />
-    <rect x="40" y="20" width="220" height="340" rx="10" fill="none" stroke="#3a5378" strokeWidth="2" />
-    <rect x="60" y="44" width="110" height="60" rx="4" fill="none" stroke="#2dce89" strokeWidth="2" />
-    {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-      <g key={i}>
-        <rect x="60" y={124 + i * 22} width="110" height="14" rx="3" fill="#0b1526" />
-        <rect x="64" y={128 + i * 22} width="60" height="6" rx="3" fill="#2dce89" opacity={0.35 + i * 0.08} />
-      </g>
-    ))}
-    {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-      <rect key={i} x={186 + i * 7} y="44" width="3" height="292" rx="1.5" fill="#3a5378" />
-    ))}
-    <rect x="60" y="306" width="110" height="30" rx="4" fill="#0b1526" />
-    <circle cx="80" cy="374" r="12" fill="#3a5378" />
-    <circle cx="220" cy="374" r="12" fill="#3a5378" />
-  </svg>
-);
 
 const Options = ({ label, items, value, onPick }) => (
   <>
@@ -127,6 +136,8 @@ const AIWorkstation = () => {
           <div className="d-flex align-items-center">
             <a className="aiw-link" href="#configure">Configure</a>
             <a className="aiw-link" href="#models">Models</a>
+            <a className="aiw-link" href="#compare">Compare</a>
+            <a className="aiw-link" href="#cooling">Cooling</a>
             <a className="aiw-link" href="#requirements">Requirements</a>
             <a className="aiw-link" href="#faq">FAQ</a>
             <Button color="success" size="sm" className="ml-4" href="#quote">
@@ -139,14 +150,11 @@ const AIWorkstation = () => {
       <section className="aiw-hero" id="top">
         <Container>
           <Row className="align-items-center">
-            <Col lg="7">
+            <Col lg="6">
               <div className="aiw-eyebrow mb-3">{PRODUCT_NAME}</div>
               <h1>Private AI that never leaves your building.</h1>
               <p className="aiw-lead mt-4">
-                One tower with up to eight NVIDIA RTX PRO 6000 cards and 768GB
-                of GPU memory. Enough to run the full DeepSeek V4.1 Flash for
-                your whole company, on your own premises, with no cloud and no
-                per-seat fees.
+                One liquid-cooled tower with up to eight NVIDIA RTX PRO 6000 cards and 768GB of GPU memory. A shared AI and graphics server for the whole office, on your own premises, with no cloud and no per-seat fees.
               </p>
               <div className="mt-4">
                 <Button color="success" size="lg" href="#configure">
@@ -157,8 +165,17 @@ const AIWorkstation = () => {
                 </Button>
               </div>
             </Col>
-            <Col lg="5" className="mt-5 mt-lg-0">
-              <Tower />
+            <Col lg="6" className="mt-5 mt-lg-0">
+              <figure className="aiw-photo">
+                <img
+                  src={heroPhoto}
+                  alt="Eight graphics cards fitted with liquid cold plates, each connected to coolant lines by quick-disconnect fittings"
+                />
+                <figcaption>
+                  Eight cards on liquid cold plates with quick-disconnect
+                  coolant lines. Rack version of the cooling system shown.
+                </figcaption>
+              </figure>
             </Col>
           </Row>
           <Row className="aiw-stats">
@@ -222,6 +239,27 @@ const AIWorkstation = () => {
 
       <section className="aiw-band">
         <Container>
+          <div className="aiw-eyebrow mb-2">What it does</div>
+          <h2>One machine, shared by the whole office</h2>
+          <p className="aiw-lead">
+            Eight separate graphics cards mean eight things can happen at once.
+            That is the difference between this tower and a single-chip AI box.
+          </p>
+          <Row className="mt-4">
+            {USES.map(([title, text]) => (
+              <Col md="6" lg="4" className="mb-4" key={title}>
+                <div className="aiw-card">
+                  <h3>{title}</h3>
+                  <p className="mb-0">{text}</p>
+                </div>
+              </Col>
+            ))}
+          </Row>
+        </Container>
+      </section>
+
+      <section>
+        <Container>
           <div className="aiw-eyebrow mb-2">Two ways to buy</div>
           <h2>Bring your own parts, or have us build it</h2>
           <Row className="mt-4">
@@ -260,7 +298,7 @@ const AIWorkstation = () => {
         </Container>
       </section>
 
-      <section id="configure">
+      <section className="aiw-band" id="configure">
         <Container>
           <div className="aiw-eyebrow mb-2">Configure</div>
           <h2>Pick a build and see what it runs</h2>
@@ -380,7 +418,7 @@ const AIWorkstation = () => {
         </Container>
       </section>
 
-      <section className="aiw-band" id="models">
+      <section id="models">
         <Container>
           <div className="aiw-eyebrow mb-2">Models and workload</div>
           <h2>Estimated tokens per workday, by build</h2>
@@ -432,7 +470,122 @@ const AIWorkstation = () => {
             prompt length and how many people are active. Measured figures will
             replace these.
           </p>
+                  <h3 className="mt-5">Measured on comparable RTX PRO 6000 systems</h3>
+          <p className="aiw-lead">
+            Results published by independent owners of machines using the same
+            cards. They are not tests of this tower.
+          </p>
+          <div className="aiw-table-wrap mt-4 bg-white">
+            <table className="aiw-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th className="aiw-num">Cards used</th>
+                  <th className="aiw-num">People at once</th>
+                  <th className="aiw-num">Tokens per second</th>
+                  <th className="aiw-num">Per 8-hour day</th>
+                </tr>
+              </thead>
+              <tbody>
+                {MEASURED.map((row) => (
+                  <tr key={row[0]}>
+                    <td>
+                      <strong>{row[0]}</strong>
+                      <div className="aiw-muted">{row[1]}</div>
+                    </td>
+                    <td className="aiw-num">{row[2]}</td>
+                    <td className="aiw-num">{row[3]}</td>
+                    <td className="aiw-num">{row[4]}</td>
+                    <td className="aiw-num">
+                      <strong>{row[5]}</strong>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="aiw-muted mt-3">
+            Source:{" "}
+            <a href="https://github.com/local-inference-lab/rtx6kpro/blob/master/benchmarks/results.md">
+              community RTX PRO 6000 benchmark log
+            </a>
+            . One person using a large model alone sees about 65 to 150 tokens
+            per second.
+          </p>
         </Container>
+      </section>
+
+      <section className="aiw-band" id="compare">
+        <Container>
+          <div className="aiw-eyebrow mb-2">How it compares</div>
+          <h2>Eight cards, or one very large chip?</h2>
+          <p className="aiw-lead">
+            Single-chip AI stations built on NVIDIA's DGX Station design, such
+            as the MSI XpertStation WS300, are the other way to put serious AI
+            in an office. They are good machines built for a different job.
+          </p>
+          <div className="aiw-table-wrap mt-4 bg-white">
+            <table className="aiw-table aiw-compare">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>{PRODUCT_NAME} (8 cards)</th>
+                  <th>Single-chip AI station</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARE.map(([label, ours, theirs, winner]) => (
+                  <tr key={label}>
+                    <td>
+                      <strong>{label}</strong>
+                    </td>
+                    <td className={winner === "ours" ? "aiw-win" : ""}>{ours}</td>
+                    <td className={winner === "theirs" ? "aiw-win" : ""}>{theirs}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <td>
+                    <strong>Price</strong>
+                  </td>
+                  <td>
+                    {usd(builtPrice(ENTRY_BUILD))} to {usd(topPrice)}
+                  </td>
+                  <td className="aiw-win">about $85,000 to $130,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="aiw-muted mt-3">
+            Speeds are published third-party measurements on comparable
+            hardware with different models and settings, so treat them as a
+            guide. Single-chip station figures are for the NVIDIA DGX Station
+            GB300 design; prices are reseller listings.
+          </p>
+          <Row className="mt-4">
+            <Col md="6" className="mb-4">
+              <div className="aiw-card">
+                <h3>Choose the tower when</h3>
+                <ul className="aiw-ticks">
+                  <li>Several teams or several models need to run at once</li>
+                  <li>You want AI and design or engineering graphics on one machine</li>
+                  <li>You need standard Windows or Linux software</li>
+                  <li>You want to start with two cards and grow</li>
+                </ul>
+              </div>
+            </Col>
+            <Col md="6" className="mb-4">
+              <div className="aiw-card">
+                <h3>Choose a single-chip station when</h3>
+                <ul className="aiw-ticks">
+                  <li>One team runs one model at a time</li>
+                  <li>The fastest reply for a single person matters most</li>
+                  <li>You only have a standard power outlet</li>
+                  <li>Lowest price for language models alone is the goal</li>
+                </ul>
+              </div>
+            </Col>
+          </Row>
+</Container>
       </section>
 
       <section>
@@ -479,7 +632,57 @@ const AIWorkstation = () => {
         </Container>
       </section>
 
-      <section className="aiw-band" id="requirements">
+      <section className="aiw-band" id="cooling">
+        <Container>
+          <div className="aiw-eyebrow mb-2">Liquid cooling</div>
+          <h2>Cooling hardware by Krok, sold and supported by us</h2>
+          <p className="aiw-lead">
+            Fourward Systems is an official reseller of Krok liquid-cooling
+            hardware. The same cold plates, fittings and chassis that cool the
+            tower are available on their own for your existing servers.
+          </p>
+          <Row className="mt-4">
+            <Col md="12" lg="5" className="mb-4">
+              <figure className="aiw-photo">
+                <img src={platesPhoto} alt="A table of machined liquid cold plates for graphics cards and server processors" />
+                <figcaption>Cold plates for RTX PRO 6000, RTX 5090 and server processors.</figcaption>
+              </figure>
+            </Col>
+            <Col md="6" lg="4" className="mb-4">
+              <figure className="aiw-photo">
+                <img src={h200Photo} alt="A Krok cold plate for the NVIDIA H200 beside NVIDIA cards" />
+                <figcaption>Cold plate for the NVIDIA H200.</figcaption>
+              </figure>
+            </Col>
+            <Col md="6" lg="3" className="mb-4">
+              <figure className="aiw-photo">
+                <img src={fittingsPhoto} alt="Stainless quick-disconnect coolant fittings in several sizes" />
+                <figcaption>Quick-disconnect coolant fittings.</figcaption>
+              </figure>
+            </Col>
+          </Row>
+          <Row>
+            <Col md="4" className="mb-3">
+              <h3 style={{ fontSize: "1.05rem" }}>Graphics cards</h3>
+              <p className="mb-0">RTX PRO 6000 Blackwell (Server and Max-Q), RTX 5090, H200 and A100.</p>
+            </Col>
+            <Col md="4" className="mb-3">
+              <h3 style={{ fontSize: "1.05rem" }}>Processors</h3>
+              <p className="mb-0">Intel Xeon on LGA3647, LGA4677 and LGA7529, and AMD EPYC on SP5.</p>
+            </Col>
+            <Col md="4" className="mb-3">
+              <h3 style={{ fontSize: "1.05rem" }}>Plumbing and chassis</h3>
+              <p className="mb-0">
+                Quick-disconnect fittings, manifolds and complete barebone
+                systems. We do not sell graphics cards, processors or memory
+                separately.
+              </p>
+            </Col>
+          </Row>
+        </Container>
+      </section>
+
+      <section id="requirements">
         <Container>
           <div className="aiw-eyebrow mb-2">Site requirements</div>
           <h2>It lives in the office, not a server room</h2>
@@ -549,7 +752,7 @@ const AIWorkstation = () => {
         </Container>
       </section>
 
-      <section id="faq">
+      <section className="aiw-band" id="faq">
         <Container>
           <div className="aiw-eyebrow mb-2">FAQ</div>
           <h2>Common questions</h2>
