@@ -102,7 +102,7 @@ const Options = ({ label, items, value, onPick }) => (
 );
 
 const AIWorkstation = () => {
-  const [mode, setMode] = useState("built");
+  const [mode, setMode] = useState("barebone");
   const [gpus, setGpus] = useState(8);
   const [ramGb, setRamGb] = useState(1024);
   const [storageId, setStorageId] = useState("2x4");
@@ -121,7 +121,7 @@ const AIWorkstation = () => {
   const ramLabel = RAM_OPTIONS.find((r) => r.gb === ramGb).label;
   const storageLabel = STORAGE_OPTIONS.find((s) => s.id === storageId).label;
   const buildSummary = isBuilt
-    ? `Fully built: ${gpus} x RTX PRO 6000, 2 x Xeon, ${ramLabel} RAM, ${storageLabel} (estimate ${usd(price)})`
+    ? `Complete unit: ${gpus} x RTX PRO 6000, 2 x Xeon, ${ramLabel} RAM, ${storageLabel} (estimate ${usd(price)})`
     : `Barebone, planning for ${gpus} GPUs (${usd(price)})`;
 
   const topPrice = builtPrice(TOP_BUILD);
@@ -280,37 +280,55 @@ const AIWorkstation = () => {
 
       <section>
         <Container>
-          <div className="aiw-eyebrow mb-2">Two ways to buy</div>
-          <h2>Bring your own parts, or have us build it</h2>
+          <div className="aiw-eyebrow mb-2">Three ways to get one</div>
+          <h2>Buy the barebone, have us host it, or ask about a complete unit</h2>
+          <p className="aiw-lead">
+            Fourward Systems builds the tower and sells it mainly as a
+            barebone. We can also host it for you, or supply a complete unit
+            on request.
+          </p>
           <Row className="mt-4">
-            <Col md="6" className="mb-4">
-              <div className="aiw-card">
+            <Col lg="4" className="mb-4">
+              <div className="aiw-card aiw-card-dark">
                 <h3>Barebone</h3>
                 <div className="aiw-price">{usd(PRICING.barebone)}</div>
                 <div className="aiw-muted">before tax and shipping</div>
                 <ul className="aiw-ticks">
                   <li>Tower chassis on casters</li>
                   <li>Dual-Xeon motherboard and power supplies</li>
-                  <li>Liquid cooling for up to eight GPUs</li>
-                  <li>Fits RTX PRO 6000 Server Edition or RTX 5090</li>
+                  <li>Liquid cooling for up to eight graphics cards</li>
+                  <li>Fits RTX PRO 6000, RTX 5090 and more</li>
                 </ul>
                 <p className="aiw-muted mt-3 mb-0">
                   Processors, memory, drives and graphics cards not included.
                 </p>
               </div>
             </Col>
-            <Col md="6" className="mb-4">
-              <div className="aiw-card aiw-card-dark">
-                <h3>Fully built</h3>
-                <div className="aiw-price">from {usd(builtPrice(ENTRY_BUILD))}</div>
+            <Col lg="4" className="mb-4">
+              <div className="aiw-card">
+                <h3>Hosted</h3>
+                <div className="aiw-price">By arrangement</div>
+                <div className="aiw-muted">we run your tower for you</div>
+                <ul className="aiw-ticks">
+                  <li>Kept in a US facility and used remotely</li>
+                  <li>Power, cooling and monitoring handled by us</li>
+                  <li>Dedicated to you, not shared</li>
+                  <li>No electrical work at your office</li>
+                </ul>
+              </div>
+            </Col>
+            <Col lg="4" className="mb-4">
+              <div className="aiw-card">
+                <h3>Complete unit</h3>
+                <div className="aiw-price">On request</div>
                 <div className="aiw-muted">
-                  estimate before tax and shipping; {usd(topPrice)} with eight cards and 1TB
+                  typical builds run {usd(builtPrice(ENTRY_BUILD))} to {usd(topPrice)}
                 </div>
                 <ul className="aiw-ticks">
-                  <li>2, 4, 6 or 8 RTX PRO 6000 96GB cards</li>
-                  <li>Two Xeon processors, up to 1TB memory</li>
-                  <li>Enterprise NVMe storage</li>
-                  <li>Assembled, tested under load and ready to run</li>
+                  <li>2, 4, 6 or 8 graphics cards fitted</li>
+                  <li>Processors, memory and storage included</li>
+                  <li>Assembled and tested under load</li>
+                  <li>Contact us for a quote on your build</li>
                 </ul>
               </div>
             </Col>
@@ -330,8 +348,8 @@ const AIWorkstation = () => {
                   value={mode}
                   onPick={setMode}
                   items={[
-                    { value: "built", label: "Fully built" },
                     { value: "barebone", label: "Barebone" },
+                    { value: "built", label: "Complete unit" },
                   ]}
                 />
                 <Options
@@ -394,7 +412,7 @@ const AIWorkstation = () => {
             </Col>
             <Col lg="5" className="mb-4">
               <div className="aiw-card aiw-card-dark aiw-summary">
-                <div className="aiw-muted">{isBuilt ? "Estimated price" : "Price"}</div>
+                <div className="aiw-muted">{isBuilt ? "Estimate, confirmed on request" : "Price"}</div>
                 <div className="aiw-price mb-1">{usd(price)}</div>
                 <div className="aiw-muted mb-3">before tax and shipping</div>
                 <dl>
